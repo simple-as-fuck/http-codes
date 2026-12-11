@@ -53,7 +53,7 @@ enum HttpCode: int
     case UnprocessableEntity = 422;
     case TooManyRequests = 429;
 
-    // [server error 5xx]
+    // [Server Error 5xx]
     case InternalServerError = 500;
     case NotImplemented = 501;
     case BadGateway = 502;
