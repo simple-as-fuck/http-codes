@@ -73,7 +73,7 @@ class HttpCodes
      */
     public static function isSuccessful($code)
     {
-        if ( ! is_int($code)) {
+        if (! is_int($code)) {
             return false;
         }
 
