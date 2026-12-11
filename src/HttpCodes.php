@@ -2,6 +2,11 @@
 
 namespace Kayex;
 
+use SimpleAsFuck\HttpCodes\Data\HttpCode;
+
+/**
+ * @deprecated use SimpleAsFuck\HttpCodes\Data\HttpCode
+ */
 class HttpCodes
 {
     // [Informational 1xx]
@@ -61,24 +66,17 @@ class HttpCodes
 
     /**
      * Checks whether a status code can be considered successful.
-     *
+     * @deprecated use SimpleAsFuck\HttpCodes\Data\HttpCode::success()
      * @param $code
      * @return bool
      * @phpstan-ignore-next-line missingType.parameter will be fixed in version 2
      */
     public static function isSuccessful($code)
     {
-        switch ($code) {
-            case self::HTTP_OK:
-            case self::HTTP_CREATED:
-            case self::HTTP_ACCEPTED:
-            case self::HTTP_NONAUTHORITATIVE_INFORMATION:
-            case self::HTTP_NO_CONTENT:
-            case self::HTTP_RESET_CONTENT:
-            case self::HTTP_PARTIAL_CONTENT:
-                return true;
-            default:
-                return false;
+        if ( ! is_int($code)) {
+            return false;
         }
+
+        return HttpCode::tryFrom($code)?->success() ?? false;
     }
 }

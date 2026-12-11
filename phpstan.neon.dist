@@ -12,3 +12,6 @@ parameters:
     paths:
         - src
         - test
+    ignoreErrors:
+        -
+            identifier: shipmonk.deadConstant
